@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Schedule a counseling session at [Institution Name] with our online booking system for mental health, academic, or career support.">
+  <meta name="keywords" content="counseling appointment, book counseling, mental health, academic advising, career guidance, [Institution Name]">
+  <meta name="author" content="[Institution Name] Counseling Center">
+  <title>Book Appointment | Student Counseling Services | [Institution Name]</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+<body class="bg-gray-100 font-sans">
+  <div class="fixed top-0 left-0 w-full bg-red-600 text-white text-center py-2 z-50">
+    <p class="text-sm md:text-base">
+      <strong>Crisis Hotline:</strong> Call 1-800-123-4567 for 24/7 support. 
+      <a href="/emergency" class="underline hover:text-yellow-300" aria-label="Learn more about emergency procedures">Learn More</a>
+    </p>
+  </div>
+
+  <header class="bg-blue-800 text-white pt-16 pb-4">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold">[Institution Name] Counseling Services</h1>
+        <p class="text-sm md:text-base">Supporting Your Mental Health, Academic, and Career Goals</p>
+      </div>
+      <div class="relative">
+        <select id="language-toggle" class="bg-blue-600 text-white rounded p-2" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="zh">中文</option>
+        </select>
+      </div>
+    </div>
+    <nav class="bg-blue-900 py-2">
+      <ul class="container mx-auto px-4 flex flex-wrap justify-center md:justify-start space-x-4 md:space-x-6 text-sm md:text-base">
+        <li><a href="index.html" class="hover:text-yellow-300" aria-current="page">Home</a></li>
+                <li><a href="about.html" class="hover:text-yellow-300">About Us</a></li>
+                <li><a href="services-offered.html" class="hover:text-yellow-300">Services</a></li>
+                <li><a href="resources.html" class="hover:text-yellow-300">Resources</a></li>
+                <li><a href="appointment-scheduling.html" class="hover:text-yellow-300">Book Appointment</a></li>
+                <li><a href="contact.html" class="hover:text-yellow-300">Contact Us</a></li>
+                
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container mx-auto px-4 py-8 mt-4">
+    <section class="bg-white rounded-lg shadow-lg p-6 mb-8 text-center">
+      <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-4">Schedule Your Appointment</h2>
+      <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
+        Book a counseling session with our experienced team. Choose a counselor, service, and time that works for you. All sessions are confidential.
+      </p>
+    </section>
+
+    <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <h3 class="text-xl md:text-2xl font-semibold text-gray-800 mb-4">Book a Session</h3>
+      <form id="booking-form" class="space-y-6">
+        <input type="hidden" name="_csrf" id="csrf-token">
+        <div>
+          <label for="counselor" class="block text-gray-800 font-semibold mb-2">Select Counselor</label>
+          <select id="counselor" name="counselor" class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-600" aria-label="Select a counselor" required>
+            <option value="" disabled selected>Choose a counselor</option>
+            <option value="Jane Smith" data-expertise="Anxiety, Depression, Stress Management">Dr. Jane Smith, PhD</option>
+            <option value="John Doe" data-expertise="Study Skills, Academic Planning">Mr. John Doe, MEd</option>
+            <option value="Sarah Lee" data-expertise="Career Exploration, Resume Building">Ms. Sarah Lee, MA</option>
+          </select>
+          <p id="counselor-expertise" class="text-gray-600 text-sm mt-2 hidden"></p>
+        </div>
+        <div>
+          <label for="service" class="block text-gray-800 font-semibold mb-2">Service Type</label>
+          <select id="service" name="service" class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-600" aria-label="Select a service type" required>
+            <option value="" disabled selected>Choose a service</option>
+            <option value="Individual Counseling">Individual Counseling</option>
+            <option value="Group Counseling">Group Counseling</option>
+          </select>
+        </div>
+        <div>
+          <label for="date" class="block text-gray-800 font-semibold mb-2">Select Date</label>
+          <input type="date" id="date" name="date" class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-600" min="2025-05-03" aria-label="Select a date" required>
+        </div>
+        <div>
+          <label for="time" class="block text-gray-800 font-semibold mb-2">Available Time Slots</label>
+          <select id="time" name="time" class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-600" aria-label="Select a time slot" required>
+            <option value="" disabled selected>Choose a time slot</option>
+          </select>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition" aria-label="Submit booking request">Book Appointment</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="mb-8">
+      <h3 class="text-xl md:text-2xl font-semibold text-gray-800 mb-4 text-center">Booking Instructions & Policies</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h4 class="text-lg font-semibold text-gray-800 mb-2">How to Book</h4>
+          <ul class="list-disc list-inside text-gray-600 text-sm space-y-2">
+            <li>Select a counselor based on their expertise.</li>
+            <li>Choose the service type (individual or group).</li>
+            <li>Pick a date and time that fits your schedule.</li>
+            <li>Submit your booking request. You’ll receive a confirmation email within 24 hours.</li>
+            <li>If no slots are available, contact us to join a waitlist.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h4 class="text-lg font-semibold text-gray-800 mb-2">Cancellation Policy</h4>
+          <ul class="list-disc list-inside text-gray-600 text-sm space-y-2">
+            <li>Cancel or reschedule at least 24 hours in advance to avoid a fee.</li>
+            <li>Use the confirmation email link to manage your appointment.</li>
+            <li>No-shows may impact future booking availability.</li>
+            <li>Contact us at counseling@[institution].edu for assistance.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-blue-100 rounded-lg shadow-lg p-6 text-center">
+      <h3 class="text-xl md:text-2xl font-semibold text-gray-800 mb-4">Need Help Booking?</h3>
+      <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
+        If you have questions or can’t find a suitable time slot, reach out to our team or explore our other services.
+      </p>
+      <div class="flex justify-center space-x-4">
+        <a href="/contact" class="inline-block bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition" aria-label="Contact the counseling center">
+          Contact Us
+        </a>
+        <a href="/services" class="inline-block bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-gray-700 transition" aria-label="Explore counseling services">
+          Explore Services
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-blue-800 text-white py-6">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+          <h4 class="text-lg font-semibold mb-2">Contact Us</h4>
+          <p>Email: counseling@[institution].edu</p>
+          <p>Phone: (123) 456-7890</p>
+          <p>Office: 123 Campus Drive, [City, State]</p>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-2">Follow Us</h4>
+          <div class="flex space-x-4">
+            <a href="https://twitter.com/[institution]" class="hover:text-yellow-300" aria-label="Follow us on Twitter">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 4.01c-1 .49-1.98.689-3 .99-1.121-1.265-2.783-1.335-4.38-.737S11.977 6.323 12 8v1c-3.245.083-6.135-1.395-8-4 0 0-4.182 7.433 4 11-1.872 1.247-3.739 2.088-6 2 3.308 1.803 6.913 2.423 10.034 1.517 3.58-1.04 6.522-3.723 7.651-7.742a13.84 13.84 0 0 0 .497-3.753c-.002-.249 1.51-2.772 1.818-4.013z"></path></svg>
+            </a>
+            <a href="https://facebook.com/[institution]" class="hover:text-yellow-300" aria-label="Follow us on Facebook">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-2">Quick Links</h4>
+          <ul class="space-y-1">
+            <li><a href="resources.html" class="hover:text-yellow-300">Resources</a></li>
+            <li><a href="appointment-scheduling.html" class="hover:text-yellow-300">Book Appointment</a></li>
+            <li><a href="contact.html#feedback" class="hover:text-yellow-300">Feedback</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-center mt-6 text-sm">© 2025 [Institution Name]. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="chatbot" class="fixed bottom-4 right-4 bg-blue-600 text-white p-4 rounded-full shadow-lg cursor-pointer hidden" aria-label="Open chatbot">
+    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      const token = localStorage.getItem('token');
+
+      $('#chatbot').click(function() {
+        $(this).toggleClass('bg-blue-600 bg-blue-800');
+        alert('Chatbot feature coming soon! For now, contact us at counseling@[institution].edu.');
+      });
+
+      setTimeout(function() {
+        $('#chatbot').removeClass('hidden').addClass('animate-bounce');
+      }, 3000);
+
+      $('#language-toggle').change(function() {
+        const selectedLang = $(this).val();
+        alert(`Language switched to ${selectedLang}. Translation feature coming soon!`);
+      });
+
+      // Fetch CSRF token
+      $.get('/api/csrf-token', function(data) {
+        $('#csrf-token').val(data.csrfToken);
+      });
+
+      // Counselor Expertise Display
+      $('#counselor').change(function() {
+        const expertise = $(this).find('option:selected').data('expertise');
+        $('#counselor-expertise').text(expertise ? `Expertise: ${expertise}` : '').toggle(expertise);
+      });
+
+      // Time Slot Fetch
+      $('#counselor, #date').change(function() {
+        const counselor = $('#counselor').val();
+        const date = $('#date').val();
+        if (counselor && date) {
+          $('#time').html('<option value="" disabled selected>Loading time slots...</option>');
+          $.ajax({
+            url: `/api/timeslots?counselor=${encodeURIComponent(counselor)}&date=${date}`,
+            method: 'GET',
+            success: function(data) {
+              $('#time').html('<option value="" disabled selected>Choose a time slot</option>');
+              if (data.timeslots.length === 0) {
+                $('#time').append('<option value="" disabled>No slots available</option>');
+              } else {
+                data.timeslots.forEach(slot => {
+                  $('#time').append(`<option value="${slot}">${slot}</option>`);
+                });
+              }
+            },
+            error: function() {
+              $('#time').html('<option value="" disabled>Error loading slots</option>');
+            }
+          });
+        }
+      });
+
+      // Form Submission
+      $('#booking-form').submit(function(e) {
+        e.preventDefault();
+        if (!token) {
+          alert('Please log in to book an appointment.');
+          window.location.href = '/login';
+          return;
+        }
+        const data = {
+          counselor: $('#counselor').val(),
+          service: $('#service').val(),
+          date: $('#date').val(),
+          time: $('#time').val(),
+          _csrf: $('#csrf-token').val()
+        };
+        $.ajax({
+          url: '/api/appointments',
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + token },
+          contentType: 'application/json',
+          data: JSON.stringify(data),
+          success: function(response) {
+            alert('Appointment booked! You will receive a confirmation email.');
+            window.location.href = '/student-portal';
+          },
+          error: function(xhr) {
+            if (xhr.status === 401) {
+              localStorage.removeItem('token');
+              window.location.href = '/login';
+            } else {
+              alert('Booking failed: ' + (xhr.responseJSON?.message || 'Please try again'));
+            }
+          }
+        });
+      });
+
+      console.log('Google Analytics placeholder - track page views');
+    });
+  </script>
+</body>
+</html>
