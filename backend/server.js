@@ -26,7 +26,7 @@ const express = require('express');
       user: process.env.DB_USER || 'postgres',
       host: process.env.DB_HOST || 'localhost',
       database: process.env.DB_NAME || 'counseling',
-      password: process.env.DB_PASSWORD || 'your_password',
+      password: process.env.DB_PASSWORD || '032005',
       port: process.env.DB_PORT || 5432
     });
 
@@ -172,4 +172,40 @@ const express = require('express');
           'INSERT INTO event_registrations (user_id, event_id) VALUES ($1, $2) ON CONFLICT DO NOTHING',
           [req.user.id, eventId]
         );
-        const userResult = await pool.query('SELECT e
+        const userResult = await pool.query('SELECT email FROM users WHERE id = $1', [req.user.id]);
+        const userEmail = userResult.rows[0].email;
+        await transporter.sendMail({
+          from: process.env.EMAIL_USER,
+          to: userEmail,
+          subject: 'Event Registration Confirmation',
+          text: `You have registered for ${event.title} on ${event.date} at ${event.time}.`
+        });
+        res.json({ message: 'Registered successfully' });
+      } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server error' });
+      }
+    });
+
+    // Get available time slots
+    app.get('/api/timeslots', async (req, res) => {
+      const { counselor, date } = req.query;
+      try {
+        const result = await pool.query(
+          'SELECT time FROM appointments WHERE counselor = $1 AND date = $2',
+          [counselor, date]
+        );
+        const bookedTimes = result.rows.map(row => row.time);
+        const allTimes = ['09:00:00', '10:00:00', '11:00:00', '14:00:00', '15:00:00'];
+        const availableTimes = allTimes.filter(time => !bookedTimes.includes(time));
+        res.json({ timeslots: availableTimes });
+      } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server error' });
+      }
+    });
+
+    // Serve static files
+    app.use(express.static('public'));
+
+    app.listen(3001, () => console.log('Server running on port 3001'));

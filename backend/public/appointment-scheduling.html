@@ -230,7 +230,7 @@
         e.preventDefault();
         if (!token) {
           alert('Please log in to book an appointment.');
-          window.location.href = '/login';
+          window.location.href = 'login.html';
           return;
         }
         const data = {
@@ -253,7 +253,7 @@
           error: function(xhr) {
             if (xhr.status === 401) {
               localStorage.removeItem('token');
-              window.location.href = '/login';
+              window.location.href = 'login.html';
             } else {
               alert('Booking failed: ' + (xhr.responseJSON?.message || 'Please try again'));
             }
