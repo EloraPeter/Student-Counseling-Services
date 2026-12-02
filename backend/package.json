@@ -4,7 +4,8 @@
     "description": "Student counseling website backend",
     "main": "server.js",
     "scripts": {
-        "start": "node server.js"
+    "start": "node server.js",
+    "test": "node tests/config.test.cjs"
     },
     "dependencies": {
         "bcryptjs": "^2.4.3",

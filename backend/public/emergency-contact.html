@@ -1,307 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Find emergency contact information and answers to frequently asked questions at [Institution Name] Counseling Services for immediate support and guidance.">
-  <meta name="keywords"
-    content="emergency contacts, crisis hotline, counseling FAQs, mental health support, [Institution Name]">
-  <meta name="author" content="[Institution Name] Counseling Center">
-  <title>Emergency & FAQs | Student Counseling Services | University of Delta, Agbor</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- jQuery CDN -->
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Emergency guidance for the Student Counseling Services website prototype.">
+  <title>Emergency Support | Student Counseling Services Prototype</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #17233b; background: #f4f7fb; }
+    body { margin: 0; line-height: 1.6; }
+    main { width: min(760px, calc(100% - 2rem)); margin: 3rem auto; }
+    .notice, .panel { padding: clamp(1.25rem, 4vw, 2rem); border-radius: 1rem; background: #fff; box-shadow: 0 8px 28px #17233b12; }
+    .notice { margin-bottom: 1rem; border-left: 6px solid #a22234; background: #fff7f7; }
+    h1 { margin-top: 0; line-height: 1.2; }
+    a { color: #155c9b; }
+    .notice strong { color: #791522; }
+  </style>
 </head>
-
-<body class="bg-gray-100 font-sans">
-  <!-- Emergency Banner -->
-  <div class="fixed top-0 left-0 w-full bg-red-600 text-white text-center py-2 z-50">
-    <p class="text-sm md:text-base">
-      <strong>Crisis Hotline:</strong> Call 1-800-123-4567 for 24/7 support.
-      <a href="#emergency" class="underline hover:text-yellow-300"
-        aria-label="Learn more about emergency procedures">Learn More</a>
-    </p>
-  </div>
-
-  <!-- Header -->
-  <header class="bg-blue-800 text-white pt-16 pb-4">
-    <div class="container mx-auto px-4 flex justify-between items-center">
-      <div>
-        <h1 class="text-2xl md:text-3xl font-bold">University of Delta, Agbor Counseling Services</h1>
-        <p class="text-sm md:text-base">Supporting Your Mental Health, Academic, and Career Goals</p>
-      </div>
-      <!-- Language Toggle -->
-      <div class="relative">
-        <select id="language-toggle" class="bg-blue-600 text-white rounded p-2" aria-label="Select language">
-          <option value="en">English</option>
-          <option value="es">Español</option>
-          <option value="zh">中文</option>
-        </select>
-      </div>
-    </div>
-    <!-- Navigation -->
-    <nav class="bg-blue-900 py-2">
-      <ul
-        class="container mx-auto px-4 flex flex-wrap justify-center md:justify-start space-x-4 md:space-x-6 text-sm md:text-base">
-        <li><a href="index.html" class="hover:text-yellow-300" aria-current="page">Home</a></li>
-        <li><a href="about.html" class="hover:text-yellow-300">About Us</a></li>
-        <li><a href="services-offered.html" class="hover:text-yellow-300">Services</a></li>
-        <li><a href="resources.html" class="hover:text-yellow-300">Resources</a></li>
-        <li><a href="appointment-scheduling.html" class="hover:text-yellow-300">Book Appointment</a></li>
-        <li><a href="contact.html" class="hover:text-yellow-300">Contact Us</a></li>
-
-      </ul>
-    </nav>
-  </header>
-
-  <!-- Main Content -->
-  <main class="container mx-auto px-4 py-8 mt-4">
-    <!-- Emergency Contacts Section -->
-    <section id="emergency" class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-4 text-center">Emergency Support</h2>
-      <p class="text-gray-600 mb-6 max-w-2xl mx-auto text-center">
-        If you or someone you know is in crisis, immediate help is available. Below are 24/7 emergency contacts and
-        campus resources. Your safety is our priority.
-      </p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Crisis Hotlines -->
-        <div>
-          <h3 class="text-xl font-semibold text-gray-800 mb-4">Crisis Hotlines</h3>
-          <ul class="text-gray-600 text-sm space-y-3">
-            <li>
-              <strong>National Suicide Prevention Lifeline:</strong>
-              <a href="tel:1-800-273-8255" class="text-blue-600 hover:underline"
-                aria-label="Call National Suicide Prevention Lifeline">1-800-273-8255</a>
-            </li>
-            <li>
-              <strong>Crisis Text Line:</strong> Text HOME to
-              <a href="sms:741741" class="text-blue-600 hover:underline" aria-label="Text Crisis Text Line">741741</a>
-            </li>
-            <li>
-              <strong>[Institution] Crisis Hotline:</strong>
-              <a href="tel:1-800-123-4567" class="text-blue-600 hover:underline"
-                aria-label="Call institution crisis hotline">1-800-123-4567</a>
-            </li>
-            <li>
-              <strong>Trevor Project (LGBTQ+ Support):</strong>
-              <a href="tel:1-866-488-7386" class="text-blue-600 hover:underline"
-                aria-label="Call Trevor Project">1-866-488-7386</a>
-            </li>
-          </ul>
-        </div>
-        <!-- Campus Resources -->
-        <div>
-          <h3 class="text-xl font-semibold text-gray-800 mb-4">Campus Resources</h3>
-          <ul class="text-gray-600 text-sm space-y-3">
-            <li>
-              <strong>Campus Police:</strong>
-              <a href="tel:123-456-7890" class="text-blue-600 hover:underline" aria-label="Call campus police">(123)
-                456-7890</a>
-            </li>
-            <li>
-              <strong>Health Services:</strong>
-              <a href="tel:123-456-7891" class="text-blue-600 hover:underline" aria-label="Call health services">(123)
-                456-7891</a>
-            </li>
-            <li>
-              <strong>Counseling Center (Office Hours):</strong>
-              <a href="tel:123-456-7890" class="text-blue-600 hover:underline" aria-label="Call counseling center">(123)
-                456-7890</a>
-            </li>
-            <li><strong>Office:</strong> 123 Campus Drive, [City, State]</li>
-          </ul>
-        </div>
-      </div>
-      <!-- Safety Information -->
-      <div class="mt-6">
-        <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">What to Do in a Crisis</h3>
-        <p class="text-gray-600 text-sm mb-4">
-          If you or someone else is experiencing a mental health crisis, act quickly:
-        </p>
-        <ul class="list-disc list-inside text-gray-600 text-sm space-y-2">
-          <li>Call a crisis hotline or 911 if there is immediate danger.</li>
-          <li>Stay with the person until help arrives, if safe to do so.</li>
-          <li>Remove any objects that could cause harm.</li>
-          <li>Recognize warning signs: extreme withdrawal, talk of suicide, or sudden mood changes.</li>
-          <li>Contact campus resources for follow-up support.</li>
-        </ul>
-      </div>
+<body>
+  <main>
+    <section class="notice" role="alert" aria-labelledby="urgent-heading">
+      <h1 id="urgent-heading">If you need urgent help</h1>
+      <p><strong>This website is a prototype, not an emergency or crisis service.</strong> It is not monitored for urgent requests. If you or someone else is in immediate danger, contact the emergency services available where you are or go to the nearest emergency department. Do not wait for a reply from this website.</p>
     </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-4 text-center">Frequently Asked Questions</h2>
-      <p class="text-gray-600 mb-6 max-w-2xl mx-auto text-center">
-        Find answers to common questions about our counseling services, emergency procedures, and how we can support
-        you.
-      </p>
-      <div class="space-y-4">
-        <div>
-          <button class="faq-toggle text-lg font-semibold text-gray-800 w-full text-left"
-            aria-label="Toggle FAQ: What should I do if I’m in a mental health crisis?">What should I do if I’m in a
-            mental health crisis?</button>
-          <p class="faq-answer hidden text-gray-600 text-sm mt-2">Call our 24/7 crisis hotline at 1-800-123-4567 or 911
-            for immediate help. You can also text HOME to 741741 or contact campus police at (123) 456-7890.</p>
-        </div>
-        <div>
-          <button class="faq-toggle text-lg font-semibold text-gray-800 w-full text-left"
-            aria-label="Toggle FAQ: Are counseling sessions confidential?">Are counseling sessions
-            confidential?</button>
-          <p class="faq-answer hidden text-gray-600 text-sm mt-2">Yes, sessions are confidential except in cases of
-            imminent harm to yourself or others, or as required by law (e.g., court orders).</p>
-        </div>
-        <div>
-          <button class="faq-toggle text-lg font-semibold text-gray-800 w-full text-left"
-            aria-label="Toggle FAQ: How do I book an emergency appointment?">How do I book an emergency
-            appointment?</button>
-          <p class="faq-answer hidden text-gray-600 text-sm mt-2">For urgent needs, call our crisis hotline at
-            1-800-123-4567. For non-emergency urgent appointments, contact us at (123) 456-7890 during office hours.</p>
-        </div>
-        <div>
-          <button class="faq-toggle text-lg font-semibold text-gray-800 w-full text-left"
-            aria-label="Toggle FAQ: Can I get help outside office hours?">Can I get help outside office hours?</button>
-          <p class="faq-answer hidden text-gray-600 text-sm mt-2">Yes, our 24/7 crisis hotline (1-800-123-4567) and
-            external resources like the National Suicide Prevention Lifeline (1-800-273-8255) are always available.</p>
-        </div>
-        <div>
-          <button class="faq-toggle text-lg font-semibold text-gray-800 w-full text-left"
-            aria-label="Toggle FAQ: What services are available for non-students?">What services are available for
-            non-students?</button>
-          <p class="faq-answer hidden text-gray-600 text-sm mt-2">Our services are primarily for students, but family
-            members or staff can contact us for referrals to community resources.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Call to Action -->
-    <section class="bg-blue-100 rounded-lg shadow-lg p-6 text-center">
-      <h3 class="text-xl md:text-2xl font-semibold text-gray-800 mb-4">Need Further Assistance?</h3>
-      <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
-        If you have more questions or need immediate support, reach out to our team or explore our services.
-      </p>
-      <div class="flex justify-center space-x-4">
-        <a href="contact.html"
-          class="inline-block bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition"
-          aria-label="Contact the counseling center">
-          Contact Us
-        </a>
-        <a href="appointment-scheduling.html"
-          class="inline-block bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-gray-700 transition"
-          aria-label="Book a counseling session">
-          Book a Session
-        </a>
-      </div>
+    <section class="panel" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Local support information</h2>
+      <p>This project does not have verified institutional counseling, campus security, or crisis contact details. Confirm those contacts with the institution and qualified local professionals before using this page with students.</p>
+      <p>For non-urgent support, use a verified contact channel supplied directly by your school or a qualified local mental-health provider.</p>
+      <p><a href="index.html">Return to the prototype home page</a></p>
     </section>
   </main>
-
-  <!-- Footer -->
-  <footer class="bg-blue-800 text-white py-6">
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Contact Info -->
-        <div>
-          <h4 class="text-lg font-semibold mb-2">Contact Us</h4>
-          <p>Email: counseling@University of Delta.edu</p>
-          <p>Phone: (123) 456-7890</p>
-          <p>Office: 123 Campus Drive, [City, State]</p>
-        </div>
-        <!-- Social Media -->
-        <div>
-          <h4 class="text-lg font-semibold mb-2">Follow Us</h4>
-          <div class="flex space-x-4">
-            <a href="https://twitter.com/[institution]" class="hover:text-yellow-300" aria-label="Follow us on Twitter">
-              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M22 4.01c-1 .49-1.98.689-3 .99-1.121-1.265-2.783-1.335-4.38-.737S11.977 6.323 12 8v1c-3.245.083-6.135-1.395-8-4 0 0-4.182 7.433 4 11-1.872 1.247-3.739 2.088-6 2 3.308 1.803 6.913 2.423 10.034 1.517 3.58-1.04 6.522-3.723 7.651-7.742a13.84 13.84 0 0 0 .497-3.753c-.002-.249 1.51-2.772 1.818-4.013z">
-                </path>
-              </svg>
-            </a>
-            <a href="https://facebook.com/[institution]" class="hover:text-yellow-300"
-              aria-label="Follow us on Facebook">
-              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12hCryptographic hash of the artifact content: 2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z">
-                </path>
-              </svg>
-            </a>
-          </div>
-        </div>
-        <!-- Quick Links -->
-        <div>
-          <h4 class="text-lg font-semibold mb-2">Quick Links</h4>
-          <ul class="space-y-1">
-            <li><a href="resources.html" class="hover:text-yellow-300">Resources</a></li>
-            <li><a href="appointment-scheduling.html" class="hover:text-yellow-300">Book Appointment</a></li>
-            <li><a href="contact.html#feedback" class="hover:text-yellow-300">Feedback</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="text-center mt-6 text-sm">© 2025 University of Delta, Agbor. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <!-- Chatbot Placeholder -->
-  <div id="chatbot"
-    class="fixed bottom-4 right-4 bg-blue-600 text-white p-4 rounded-full shadow-lg cursor-pointer hidden"
-    aria-label="Open chatbot">
-    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-      <path
-        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
-      </path>
-    </svg>
-  </div>
-
-  <!-- jQuery Script -->
-  <script>
-    $(document).ready(function () {
-      // Chatbot Toggle
-      $('#chatbot').click(function () {
-        $(this).toggleClass('bg-blue-600 bg-blue-800');
-        alert('Chatbot feature coming soon! For now, contact us at counseling@[institution].edu.');
-        // Future: Integrate with a chatbot API like Dialogflow
-      });
-
-      // Show Chatbot after 3 seconds
-      setTimeout(function () {
-        $('#chatbot').removeClass('hidden').addClass('animate-bounce');
-      }, 3000);
-
-      // Language Toggle
-      $('#language-toggle').change(function () {
-        const selectedLang = $(this).val();
-        $('#language-toggle').change(function () {
-          const lang = $(this).val();
-          // Example: Load translated content via API or static files
-          $.getJSON(`/lang/${lang}.json`, function (data) {
-            $('[data-translate]').each(function () {
-              const key = $(this).data('translate');
-              $(this).text(data[key]);
-            });
-          });
-        });
-      });
-
-      // FAQ Toggle
-      $('.faq-toggle').click(function () {
-        const $answer = $(this).siblings('.faq-answer');
-        if ($answer.is(':visible')) {
-          $answer.slideUp();
-        } else {
-          $('.faq-answer').slideUp();
-          $answer.slideDown();
-        }
-      });
-
-      // Google Analytics Placeholder
-      // Future: Add Google Analytics script here
-      console.log('Google Analytics placeholder - track page views');
-    });
-  </script>
 </body>
-
 </html>

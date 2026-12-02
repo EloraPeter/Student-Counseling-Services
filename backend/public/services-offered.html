@@ -15,18 +15,11 @@
     <!-- jQuery CDN -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/favicon.png">
 </head>
 
 <body class="bg-gray-100 font-sans">
     <!-- Emergency Banner -->
-    <div class="fixed top-0 left-0 w-full bg-red-600 text-white text-center py-2 z-50">
-        <p class="text-sm md:text-base">
-            <strong>Crisis Hotline:</strong> Call 1-800-123-4567 for 24/7 support.
-            <a href="/emergency" class="underline hover:text-yellow-300"
-                aria-label="Learn more about emergency procedures">Learn More</a>
-        </p>
-    </div>
+    <div class="fixed top-0 left-0 w-full bg-amber-100 text-gray-900 text-center py-2 px-3 z-50"><p class="text-sm md:text-base"><strong>Prototype only:</strong> This site is not monitored and is not a crisis service. <a href="emergency-contact.html" class="underline">Emergency information</a></p></div>
 
     <!-- Header -->
     <header class="bg-blue-800 text-white pt-16 pb-4">
@@ -63,10 +56,9 @@
     <main class="container mx-auto px-4 py-8 mt-4">
         <!-- Services Overview -->
         <section class="bg-white rounded-lg shadow-lg p-6 mb-8 text-center">
-            <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-4">Our Counseling Services</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-4">Example service pages</h2>
             <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
-                We offer a range of services tailored to support your mental health, academic success, and career
-                aspirations. Explore our offerings below and take the first step toward thriving.
+                These cards are interface examples only. The prototype has no verified counselors, active service, or real appointment availability.
             </p>
             <a href="appointment-scheduling.html"
                 class="inline-block bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition"
@@ -87,7 +79,7 @@
                         career goals.
                     </p>
                     <button class="service-toggle text-blue-600 hover:underline"
-                        data-details="Our licensed counselors provide confidential support for issues like anxiety, depression, stress, study skills, and career planning. Sessions are typically 50 minutes and can be scheduled weekly or as needed."
+                        data-details="Sample page content only. This prototype has no verified counseling staff and does not provide counseling, privacy assurances, or real appointment availability."
                         aria-label="Toggle details for Individual Counseling">Learn More</button>
                     <p class="service-details hidden text-gray-600 text-sm mt-2"></p>
                     <a href="appointment-scheduling.html" class="block mt-4 text-blue-600 hover:underline"
@@ -152,15 +144,15 @@
                 <!-- Contact Info -->
                 <div>
                     <h4 class="text-lg font-semibold mb-2">Contact Us</h4>
-                    <p>Email: counseling@[institution].edu</p>
-                    <p>Phone: (123) 456-7890</p>
-                    <p>Office: 123 Campus Drive, [City, State]</p>
+                    <p>Email: not configured</p>
+                    <p>Phone: not configured</p>
+                    <p>Office: not configured</p>
                 </div>
                 <!-- Social Media -->
                 <div>
                     <h4 class="text-lg font-semibold mb-2">Follow Us</h4>
                     <div class="flex space-x-4">
-                        <a href="https://twitter.com/[institution]" class="hover:text-yellow-300"
+                        <a href="#" class="hover:text-yellow-300"
                             aria-label="Follow us on Twitter">
                             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                                 <path
@@ -168,7 +160,7 @@
                                 </path>
                             </svg>
                         </a>
-                        <a href="https://facebook.com/[institution]" class="hover:text-yellow-300"
+                        <a href="#" class="hover:text-yellow-300"
                             aria-label="Follow us on Facebook">
                             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                                 <path
@@ -209,7 +201,7 @@
             // Chatbot Toggle
             $('#chatbot').click(function () {
                 $(this).toggleClass('bg-blue-600 bg-blue-800');
-                alert('Chatbot feature coming soon! For now, contact us at counseling@[institution].edu.');
+                alert('Prototype only: chatbot is unavailable. Messages are not sent or reviewed.');
                 // Future: Integrate with a chatbot API like Dialogflow
             });
 

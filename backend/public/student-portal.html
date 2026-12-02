@@ -11,17 +11,10 @@
   <title>Student Portal | [Institution Name] Counseling Services</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <link rel="icon" type="image/png" href="/favicon.png">
 </head>
 
 <body class="bg-gray-100 font-sans">
-  <div class="fixed top-0 left-0 w-full bg-red-600 text-white text-center py-2 z-50">
-    <p class="text-sm md:text-base">
-      <strong>Crisis Hotline:</strong> Call 1-800-123-4567 for 24/7 support.
-      <a href="/emergency" class="underline hover:text-yellow-300"
-        aria-label="Learn more about emergency procedures">Learn More</a>
-    </p>
-  </div>
+  <div class="fixed top-0 left-0 w-full bg-amber-100 text-gray-900 text-center py-2 px-3 z-50"><p class="text-sm md:text-base"><strong>Prototype only:</strong> This site is not monitored and is not a crisis service. <a href="emergency-contact.html" class="underline">Emergency information</a></p></div>
 
   <header class="bg-blue-800 text-white pt-16 pb-4">
     <div class="container mx-auto px-4 flex justify-between items-center">
@@ -78,7 +71,7 @@
         <div id="events-list" class="space-y-4">
           <p class="text-gray-600 text-sm">Loading events...</p>
         </div>
-        <a href="/events"
+        <a href="event.html"
           class="inline-block mt-4 bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition"
           aria-label="View all events">View All Events</a>
       </div>
@@ -97,21 +90,21 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>
           <h4 class="text-lg font-semibold mb-2">Contact Us</h4>
-          <p>Email: counseling@[institution].edu</p>
-          <p>Phone: (123) 456-7890</p>
-          <p>Office: 123 Campus Drive, [City, State]</p>
+          <p>Email: not configured</p>
+          <p>Phone: not configured</p>
+          <p>Office: not configured</p>
         </div>
         <div>
           <h4 class="text-lg font-semibold mb-2">Follow Us</h4>
           <div class="flex space-x-4">
-            <a href="https://twitter.com/[institution]" class="hover:text-yellow-300" aria-label="Follow us on Twitter">
+            <a href="#" class="hover:text-yellow-300" aria-label="Follow us on Twitter">
               <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                 <path
                   d="M22 4.01c-1 .49-1.98.689-3 .99-1.121-1.265-2.783-1.335-4.38-.737S11.977 6.323 12 8v1c-3.245.083-6.135-1.395-8-4 0 0-4.182 7.433 4 11-1.872 1.247-3.739 2.088-6 2 3.308 1.803 6.913 2.423 10.034 1.517 3.58-1.04 6.522-3.723 7.651-7.742a13.84 13.84 0 0 0 .497-3.753c-.002-.249 1.51-2.772 1.818-4.013z">
                 </path>
               </svg>
             </a>
-            <a href="https://facebook.com/[institution]" class="hover:text-yellow-300"
+            <a href="#" class="hover:text-yellow-300"
               aria-label="Follow us on Facebook">
               <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                 <path
@@ -148,12 +141,12 @@
     $(document).ready(function () {
       const token = localStorage.getItem('token');
       if (!token) {
-        window.location.href = '/login';
+        window.location.href = 'login.html';
       }
 
       $('#chatbot').click(function () {
         $(this).toggleClass('bg-blue-600 bg-blue-800');
-        alert('Chatbot feature coming soon! For now, contact us at counseling@[institution].edu.');
+        alert('Prototype only: chatbot is unavailable. Messages are not sent or reviewed.');
       });
 
       setTimeout(function () {
@@ -167,7 +160,7 @@
 
       $('#logout').click(function () {
         localStorage.removeItem('token');
-        window.location.href = '/login';
+        window.location.href = 'login.html';
       });
 
       // Fetch appointments
@@ -194,7 +187,7 @@
         error: function (xhr) {
           if (xhr.status === 401) {
             localStorage.removeItem('token');
-            window.location.href = '/login';
+            window.location.href = 'login.html';
           } else {
             $('#appointments-list').html('<p class="text-gray-600 text-sm">Error loading appointments.</p>');
           }
