@@ -9,15 +9,9 @@
   <title>Book Appointment | Student Counseling Services | [Institution Name]</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <link rel="icon" type="image/png" href="/favicon.png">
 </head>
 <body class="bg-gray-100 font-sans">
-  <div class="fixed top-0 left-0 w-full bg-red-600 text-white text-center py-2 z-50">
-    <p class="text-sm md:text-base">
-      <strong>Crisis Hotline:</strong> Call 1-800-123-4567 for 24/7 support. 
-      <a href="/emergency" class="underline hover:text-yellow-300" aria-label="Learn more about emergency procedures">Learn More</a>
-    </p>
-  </div>
+  <div class="fixed top-0 left-0 w-full bg-amber-100 text-gray-900 text-center py-2 px-3 z-50"><p class="text-sm md:text-base"><strong>Prototype only:</strong> This site is not monitored and is not a crisis service. <a href="emergency-contact.html" class="underline">Emergency information</a></p></div>
 
   <header class="bg-blue-800 text-white pt-16 pb-4">
     <div class="container mx-auto px-4 flex justify-between items-center">
@@ -50,7 +44,7 @@
     <section class="bg-white rounded-lg shadow-lg p-6 mb-8 text-center">
       <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-4">Schedule Your Appointment</h2>
       <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
-        Book a counseling session with our experienced team. Choose a counselor, service, and time that works for you. All sessions are confidential.
+        This booking screen is a prototype. Do not submit real student, health, or appointment information. No verified counseling team or confidentiality policy is configured.
       </p>
     </section>
 
@@ -62,9 +56,9 @@
           <label for="counselor" class="block text-gray-800 font-semibold mb-2">Select Counselor</label>
           <select id="counselor" name="counselor" class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-600" aria-label="Select a counselor" required>
             <option value="" disabled selected>Choose a counselor</option>
-            <option value="Jane Smith" data-expertise="Anxiety, Depression, Stress Management">Dr. Jane Smith, PhD</option>
-            <option value="John Doe" data-expertise="Study Skills, Academic Planning">Mr. John Doe, MEd</option>
-            <option value="Sarah Lee" data-expertise="Career Exploration, Resume Building">Ms. Sarah Lee, MA</option>
+            <option value="sample-counselor-a" data-expertise="Example focus area">Sample counselor A</option>
+            <option value="sample-counselor-b" data-expertise="Example focus area">Sample counselor B</option>
+            <option value="sample-counselor-c" data-expertise="Example focus area">Sample counselor C</option>
           </select>
           <p id="counselor-expertise" class="text-gray-600 text-sm mt-2 hidden"></p>
         </div>
@@ -101,17 +95,16 @@
             <li>Select a counselor based on their expertise.</li>
             <li>Choose the service type (individual or group).</li>
             <li>Pick a date and time that fits your schedule.</li>
-            <li>Submit your booking request. You’ll receive a confirmation email within 24 hours.</li>
-            <li>If no slots are available, contact us to join a waitlist.</li>
+            <li>Booking and email confirmation are not ready for real use.</li>
+            <li>The counselor names, services, dates, and available times are sample interface content.</li>
           </ul>
         </div>
         <div class="bg-white rounded-lg shadow-lg p-6">
           <h4 class="text-lg font-semibold text-gray-800 mb-2">Cancellation Policy</h4>
           <ul class="list-disc list-inside text-gray-600 text-sm space-y-2">
-            <li>Cancel or reschedule at least 24 hours in advance to avoid a fee.</li>
-            <li>Use the confirmation email link to manage your appointment.</li>
-            <li>No-shows may impact future booking availability.</li>
-            <li>Contact us at counseling@[institution].edu for assistance.</li>
+            <li>No cancellation, fee, or no-show policy has been configured.</li>
+            <li>Institution staff must provide and review the booking and privacy policies before deployment.</li>
+            <li>Use verified official institution channels for support; contact details are not configured here.</li>
           </ul>
         </div>
       </div>
@@ -123,10 +116,10 @@
         If you have questions or can’t find a suitable time slot, reach out to our team or explore our other services.
       </p>
       <div class="flex justify-center space-x-4">
-        <a href="/contact" class="inline-block bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition" aria-label="Contact the counseling center">
+        <a href="contact.html" class="inline-block bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition" aria-label="Contact the counseling center">
           Contact Us
         </a>
-        <a href="/services" class="inline-block bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-gray-700 transition" aria-label="Explore counseling services">
+        <a href="services-offered.html" class="inline-block bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-gray-700 transition" aria-label="Explore counseling services">
           Explore Services
         </a>
       </div>
@@ -138,17 +131,17 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>
           <h4 class="text-lg font-semibold mb-2">Contact Us</h4>
-          <p>Email: counseling@[institution].edu</p>
-          <p>Phone: (123) 456-7890</p>
-          <p>Office: 123 Campus Drive, [City, State]</p>
+          <p>Email: not configured</p>
+          <p>Phone: not configured</p>
+          <p>Office: not configured</p>
         </div>
         <div>
           <h4 class="text-lg font-semibold mb-2">Follow Us</h4>
           <div class="flex space-x-4">
-            <a href="https://twitter.com/[institution]" class="hover:text-yellow-300" aria-label="Follow us on Twitter">
+            <a href="#" class="hover:text-yellow-300" aria-label="Follow us on Twitter">
               <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 4.01c-1 .49-1.98.689-3 .99-1.121-1.265-2.783-1.335-4.38-.737S11.977 6.323 12 8v1c-3.245.083-6.135-1.395-8-4 0 0-4.182 7.433 4 11-1.872 1.247-3.739 2.088-6 2 3.308 1.803 6.913 2.423 10.034 1.517 3.58-1.04 6.522-3.723 7.651-7.742a13.84 13.84 0 0 0 .497-3.753c-.002-.249 1.51-2.772 1.818-4.013z"></path></svg>
             </a>
-            <a href="https://facebook.com/[institution]" class="hover:text-yellow-300" aria-label="Follow us on Facebook">
+            <a href="#" class="hover:text-yellow-300" aria-label="Follow us on Facebook">
               <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path></svg>
             </a>
           </div>
@@ -176,7 +169,7 @@
 
       $('#chatbot').click(function() {
         $(this).toggleClass('bg-blue-600 bg-blue-800');
-        alert('Chatbot feature coming soon! For now, contact us at counseling@[institution].edu.');
+        alert('Prototype only: chatbot is unavailable. Messages are not sent or reviewed.');
       });
 
       setTimeout(function() {
@@ -248,7 +241,7 @@
           data: JSON.stringify(data),
           success: function(response) {
             alert('Appointment booked! You will receive a confirmation email.');
-            window.location.href = '/student-portal';
+            window.location.href = 'student-portal.html';
           },
           error: function(xhr) {
             if (xhr.status === 401) {

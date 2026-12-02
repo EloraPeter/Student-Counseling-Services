@@ -13,18 +13,11 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/favicon.png">
 </head>
 
 <body class="bg-gray-100 font-sans">
     <!-- Emergency Banner -->
-    <div class="fixed top-0 left-0 w-full bg-red-600 text-white text-center py-2 z-50">
-        <p class="text-sm md:text-base">
-            <strong>Crisis Hotline:</strong> Call 1-800-123-4567 for 24/7 support.
-            <a href="/emergency" class="underline hover:text-yellow-300"
-                aria-label="Learn more about emergency procedures">Learn More</a>
-        </p>
-    </div>
+    <div class="fixed top-0 left-0 w-full bg-amber-100 text-gray-900 text-center py-2 px-3 z-50"><p class="text-sm md:text-base"><strong>Prototype only:</strong> This site is not monitored and is not a crisis service. <a href="emergency-contact.html" class="underline">Emergency information</a></p></div>
 
     <!-- Header -->
     <header class="bg-blue-800 text-white pt-16 pb-4">
@@ -63,8 +56,7 @@
         <section class="bg-white rounded-lg shadow-lg p-6 mb-8 text-center">
             <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-4">Welcome to Your Counseling Hub</h2>
             <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
-                We’re here to support you with personalized counseling for mental health, academic challenges, and
-                career planning. Take the first step today.
+                This prototype demonstrates possible pages for student support services. It is not operated by a counseling team and does not provide appointments or counseling.
             </p>
             <a href="appointment-scheduling.html"
                 class="inline-block bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition"
@@ -78,27 +70,16 @@
             <div id="news-carousel" class="space-y-4">
                 <div class="news-item">
                     <h3 class="text-lg font-semibold">Stress Management Workshop</h3>
-                    <p class="text-gray-600">Join us on May 10, 2025, for a free workshop. <a href="/events"
+                    <p class="text-gray-600">Workshop date is sample content; confirm event details with the institution. <a href="event.html"
                             class="text-blue-600 hover:underline">Learn More</a></p>
                 </div>
                 <!-- Add more news items -->
             </div>
         </section>
 
-        <!-- Video/Testimonial Section -->
-        <section class="mb-8">
-            <h3 class="text-xl md:text-2xl font-semibold text-gray-800 mb-4 text-center">Hear from Our Students</h3>
-            <div class="flex justify-center">
-                <!-- Placeholder for Video -->
-                <div class="w-full md:w-3/4">
-                    <iframe class="w-full h-64 md:h-96 rounded-lg" src="https://www.youtube.com/embed/placeholder"
-                        title="Student Counseling Testimonial" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen></iframe>
-                    <p class="text-gray-600 text-sm mt-2 text-center">Watch how counseling helped students like you
-                        thrive.</p>
-                </div>
-            </div>
+        <section class="bg-amber-50 rounded-lg border border-amber-200 p-6 mb-8" aria-labelledby="prototype-heading">
+            <h2 id="prototype-heading" class="text-xl font-semibold text-gray-800 mb-2">Prototype preview</h2>
+            <p class="text-gray-700">The people, events, and service details on these pages are sample content. No student stories or real counselor profiles are included.</p>
         </section>
 
         <!-- Quick Links -->
@@ -106,20 +87,20 @@
             <div class="bg-white rounded-lg shadow-lg p-6 text-center">
                 <h3 class="text-lg font-semibold text-gray-800 mb-2">Mental Health Support</h3>
                 <p class="text-gray-600 mb-4">Access individual or group counseling for stress, anxiety, and more.</p>
-                <a href="/services" class="text-blue-600 hover:underline"
+                <a href="services-offered.html" class="text-blue-600 hover:underline"
                     aria-label="Learn more about mental health services">Learn More</a>
             </div>
             <div class="bg-white rounded-lg shadow-lg p-6 text-center">
                 <h3 class="text-lg font-semibold text-gray-800 mb-2">Academic Advising</h3>
                 <p class="text-gray-600 mb-4">Get guidance on study skills, time management, and academic planning.</p>
-                <a href="/services" class="text-blue-600 hover:underline"
+                <a href="services-offered.html" class="text-blue-600 hover:underline"
                     aria-label="Learn more about academic advising">Learn More</a>
             </div>
             <div class="bg-white rounded-lg shadow-lg p-6 text-center">
                 <!-- <h3 class="bg-white rounded-lg shadow-lg p-6 text-center"> -->
                 <h3 class="text-lg font-semibold text-gray-800 mb-2">Career Guidance</h3>
                 <p class="text-gray-600 mb-4">Explore career paths and build skills for your future.</p>
-                <a href="/services" class="text-blue-600 hover:underline"
+                <a href="services-offered.html" class="text-blue-600 hover:underline"
                     aria-label="Learn more about career guidance">Learn More</a>
             </div>
         </section>
@@ -128,10 +109,10 @@
         <section class="bg-white rounded-lg shadow-lg p-6 mb-8">
             <h3 class="text-xl md:text-2xl font-semibold text-gray-800 mb-4">Announcements</h3>
             <ul class="list-disc list-inside text-gray-600 space-y-2">
-                <li>Upcoming Workshop: Stress Management 101 – October 15, 2025. <a href="/events"
+                <li>Upcoming Workshop: Stress Management 101 – October 15, 2025. <a href="event.html"
                         class="text-blue-600 hover:underline"
                         aria-label="Register for stress management workshop">Register Now</a></li>
-                <li>New Resource: Guide to Effective Study Habits now available. <a href="/resources"
+                <li>New Resource: Guide to Effective Study Habits now available. <a href="resources.html"
                         class="text-blue-600 hover:underline" aria-label="View study habits guide">View Guide</a></li>
             </ul>
         </section>
@@ -144,15 +125,15 @@
                 <!-- Contact Info -->
                 <div>
                     <h4 class="text-lg font-semibold mb-2">Contact Us</h4>
-                    <p>Email: counseling@[institution].edu</p>
-                    <p>Phone: (123) 456-7890</p>
-                    <p>Office: 123 Campus Drive, [City, State]</p>
+                    <p>Email: not configured</p>
+                    <p>Phone: not configured</p>
+                    <p>Office: not configured</p>
                 </div>
                 <!-- Social Media -->
                 <div>
                     <h4 class="text-lg font-semibold mb-2">Follow Us</h4>
                     <div class="flex space-x-4">
-                        <a href="https://twitter.com/[institution]" class="hover:text-yellow-300"
+                        <a href="#" class="hover:text-yellow-300"
                             aria-label="Follow us on Twitter">
                             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                                 <path
@@ -160,7 +141,7 @@
                                 </path>
                             </svg>
                         </a>
-                        <a href="https://facebook.com/[institution]" class="hover:text-yellow-300"
+                        <a href="#" class="hover:text-yellow-300"
                             aria-label="Follow us on Facebook">
                             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                                 <path
@@ -199,7 +180,7 @@
         // Chatbot Toggle (Placeholder)
         const chatbot = document.getElementById('chatbot');
         chatbot.addEventListener('click', () => {
-            alert('Chatbot feature coming soon! For now, contact us at counseling@[institution].edu.');
+            alert('Prototype only: chatbot is unavailable. Messages are not sent or reviewed.');
             // Future: Integrate with a chatbot API like Dialogflow
         });
 

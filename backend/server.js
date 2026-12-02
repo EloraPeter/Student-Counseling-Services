@@ -1,50 +1,55 @@
+const path = require('path');
 const express = require('express');
-    const { Pool } = require('pg');
-    const bcrypt = require('bcryptjs');
-    const jwt = require('jsonwebtoken');
-    const nodemailer = require('nodemailer');
-    const cors = require('cors');
-    const cookieParser = require('cookie-parser');
-    const session = require('express-session');
-    const dotenv = require('dotenv');
+const { Pool } = require('pg');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const nodemailer = require('nodemailer');
+const cors = require('cors');
+const cookieParser = require('cookie-parser');
+const session = require('express-session');
+const dotenv = require('dotenv');
+const { loadConfig } = require('./config');
 
-    dotenv.config();
+dotenv.config({ path: path.join(__dirname, '.env') });
+const config = loadConfig();
 
-    const app = express();
-    app.use(express.json());
-    app.use(cors());
-    app.use(cookieParser());
-    app.use(session({
-      secret: process.env.SESSION_SECRET || 'your_session_secret',
-      resave: false,
-      saveUninitialized: false,
-      cookie: { secure: process.env.NODE_ENV === 'production' }
-    }));
+const app = express();
+app.use(express.json({ limit: '16kb' }));
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || config.allowedOrigins.has(origin)) return callback(null, true);
+    return callback(new Error('Origin is not allowed by the CORS policy.'));
+  },
+  credentials: true,
+}));
+app.use(cookieParser());
+app.use(session({
+  secret: config.sessionSecret,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: config.nodeEnv === 'production',
+    maxAge: 15 * 60 * 1000,
+  },
+}));
 
-    // Database connection
-    const pool = new Pool({
-      user: process.env.DB_USER || 'postgres',
-      host: process.env.DB_HOST || 'localhost',
-      database: process.env.DB_NAME || 'counseling',
-      password: process.env.DB_PASSWORD || '032005',
-      port: process.env.DB_PORT || 5432
-    });
+const pool = new Pool(config.database);
 
-    // Email setup
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.EMAIL_USER || 'your-email@gmail.com',
-        pass: process.env.EMAIL_PASS || 'your-email-password'
-      }
-    });
+const transporter = config.email.user && config.email.password
+  ? nodemailer.createTransport({
+      service: config.email.service,
+      auth: { user: config.email.user, pass: config.email.password },
+    })
+  : null;
 
     // Middleware to verify JWT
     const authenticateJWT = (req, res, next) => {
       const token = req.headers.authorization?.split(' ')[1];
       if (!token) return res.status(401).json({ message: 'No token provided' });
 
-      jwt.verify(token, process.env.JWT_SECRET || 'your_jwt_secret', (err, user) => {
+      jwt.verify(token, config.jwtSecret, (err, user) => {
         if (err) return res.status(403).json({ message: 'Invalid token' });
         req.user = user;
         next();
@@ -81,7 +86,7 @@ const express = require('express');
         if (!user || !(await bcrypt.compare(password, user.password_hash))) {
           return res.status(401).json({ message: 'Invalid credentials' });
         }
-        const token = jwt.sign({ id: user.id, studentId: user.student_id }, process.env.JWT_SECRET || 'your_jwt_secret', { expiresIn: '1h' });
+        const token = jwt.sign({ id: user.id, studentId: user.student_id }, config.jwtSecret, { expiresIn: '1h' });
         res.json({ token });
       } catch (err) {
         console.error(err);
@@ -139,6 +144,7 @@ const express = require('express');
     // Book appointment
     app.post('/api/appointments', authenticateJWT, verifyCsrfToken, async (req, res) => {
       const { counselor, service, date, time } = req.body;
+      if (!transporter) return res.status(503).json({ message: 'Appointment email delivery is not configured.' });
       try {
         const result = await pool.query(
           'INSERT INTO appointments (user_id, counselor, service, date, time) VALUES ($1, $2, $3, $4, $5) RETURNING *',
@@ -148,7 +154,7 @@ const express = require('express');
         const userResult = await pool.query('SELECT email FROM users WHERE id = $1', [req.user.id]);
         const userEmail = userResult.rows[0].email;
         await transporter.sendMail({
-          from: process.env.EMAIL_USER,
+          from: config.email.user,
           to: userEmail,
           subject: 'Appointment Confirmation',
           text: `Your appointment with ${counselor} for ${service} on ${date} at ${time} has been booked.`
@@ -163,6 +169,7 @@ const express = require('express');
     // Register for event
     app.post('/api/registrations', authenticateJWT, verifyCsrfToken, async (req, res) => {
       const { eventId } = req.body;
+      if (!transporter) return res.status(503).json({ message: 'Registration email delivery is not configured.' });
       try {
         const eventResult = await pool.query('SELECT * FROM events WHERE id = $1', [eventId]);
         const event = eventResult.rows[0];
@@ -175,7 +182,7 @@ const express = require('express');
         const userResult = await pool.query('SELECT email FROM users WHERE id = $1', [req.user.id]);
         const userEmail = userResult.rows[0].email;
         await transporter.sendMail({
-          from: process.env.EMAIL_USER,
+          from: config.email.user,
           to: userEmail,
           subject: 'Event Registration Confirmation',
           text: `You have registered for ${event.title} on ${event.date} at ${event.time}.`
@@ -206,6 +213,6 @@ const express = require('express');
     });
 
     // Serve static files
-    app.use(express.static('public'));
+    app.use(express.static(path.join(__dirname, 'public')));
 
-    app.listen(3001, () => console.log('Server running on port 3001'));
+    app.listen(config.port, () => console.log(`Server running on port ${config.port}`));
